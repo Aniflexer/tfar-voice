@@ -2,6 +2,8 @@
 
 Voice for [Task Force Arrowhead Radio](https://github.com/michail-nikolaev/task-force-arma-3-radio) (TFAR 1.0) without TeamSpeak. The Arma server hosts the voice server, so players don't need TeamSpeak, a plugin or any other voice program: they load the mod and join.
 
+Made for the **VTG** community and its modpack (VTG Core ships CBA and TFAR 1.0), but it works with any TFAR 1.0 setup.
+
 TFAR Voice is built on [YARD](https://github.com/BrettMayson/yard) by BrettMayson. YARD did this for ACRE2, and TFAR Voice does the same for TFAR. The voice stack (transport, codec, audio, voice server and authority) comes from YARD. TFAR Voice is not affiliated with or endorsed by the YARD or TFAR teams.
 
 ## How it works
@@ -23,7 +25,7 @@ TeamSpeak is not needed. If TeamSpeak with the TFAR plugin is running, close it.
 
 ## Players
 
-1. Load `@tfar_voice` together with CBA and TFAR.
+1. Load `@tfar_voice` together with CBA and TFAR (for VTG: together with VTG Core).
 2. **Options → Addon Options → TFAR Voice**: microphone mode (voice activation or push-to-talk), activation threshold, noise suppression, speech detection, automatic gain, microphone and output device.
 3. **Options → Controls → Configure Addons → TFAR Voice**: push-to-talk for direct speech, microphone mute, and a connection status panel (ping, packet loss, microphone level).
 
