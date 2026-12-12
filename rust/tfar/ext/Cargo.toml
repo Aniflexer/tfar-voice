@@ -1,0 +1,39 @@
+[package]
+name = "tfar_voice_ext"
+description = "TFAR voice extension (tfar_voice_x64): TeamSpeak-free voice for Task Force Arrowhead Radio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "tfar_voice"
+crate-type = ["cdylib", "rlib"]
+
+
+[dependencies]
+acre2_voice_client = { workspace = true }
+acre2_voice_codec = { workspace = true, optional = true }
+acre2_voice_proto = { workspace = true }
+acre2_voice_server = { workspace = true }
+anyhow = { workspace = true }
+getrandom = { workspace = true }
+postcard = { workspace = true }
+serde = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+[dev-dependencies]
+bytes = { workspace = true }
+tokio = { workspace = true }
+
+[features]
+default = ["client"]
+# Player-side voice (audio devices). A dedicated Linux server builds without it.
+client = ["acre2_voice_client/devices", "dep:acre2_voice_codec"]
+# Build libopus from source and link it statically.
+bundled-opus = ["acre2_voice_codec/bundled"]
+
+[lints.rust]
+unsafe_code = "allow"

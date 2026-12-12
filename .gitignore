@@ -1,0 +1,9 @@
+/rust/target/
+/.hemttout/
+/ref/
+/@tfar_voice/
+/tfar_voice_x64.dll
+*.pbo
+*.bisign
+*.biprivatekey
+__pycache__/

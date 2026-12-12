@@ -1,0 +1,12 @@
+# Steam Workshop metadata for `hemtt publish` (Steam must be running and logged in).
+
+title = "TFAR Voice - TFAR without TeamSpeak"
+description = "workshop/description.md"
+changelog = "CHANGELOG.md"
+language = "english"
+visibility = "public"
+tags = ["Mod", "Sound", "Mechanics", "Multiplayer", "Server"]
+preview = "workshop/preview.png"
+required_items = [
+    "450814997", # CBA_A3
+]

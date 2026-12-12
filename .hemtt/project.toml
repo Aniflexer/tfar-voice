@@ -1,0 +1,21 @@
+name = "TFAR Voice"
+author = "Aniflexer"
+prefix = "tfar_voice"
+mainprefix = "z"
+
+[version]
+path = "addons/main/script_version.hpp"
+git_hash = 0
+
+[files]
+include = [
+    "mod.cpp",
+    "tfar_voice_x64.dll",
+    "LICENSE",
+    "README.md",
+    "meta.cpp",
+]
+
+[hemtt.release]
+folder = "tfar_voice"
+archive = false
