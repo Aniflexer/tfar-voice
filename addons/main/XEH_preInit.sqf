@@ -47,9 +47,9 @@ tfar_voice_fnc_status = {
     _stats params [["_state", "?"], ["_address", ""], ["_rtt", 0], ["_lossOut", 0], ["_lossIn", 0], ["_kin", 0], ["_kout", 0], ["_playing", 0], ["_error", ""]];
     private _level = parseNumber (["audio:level"] call tfar_voice_fnc_ext);
     private _stateText = switch (_state) do {
-        case "connected": {"<t color='#7fd67f'>підключено</t>"};
-        case "connecting": {"<t color='#e6c55a'>підключення…</t>"};
-        default {"<t color='#e06c6c'>не підключено</t>"};
+        case "connected": {"<t color='#7fd67f'>"+ ("STR_tfar_voice_connected" call BIS_fnc_localize) +"</t>"};
+        case "connecting": {"<t color='#e6c55a'>"+ ("STR_tfar_voice_connecting" call BIS_fnc_localize) +"</t>"};
+        default {"<t color='#e06c6c'>"+ ("STR_tfar_voice_state_default" call BIS_fnc_localize) +"</t>"};
     };
     hintSilent parseText format [
         "<t size='1.2'>TFAR Voice</t><br/>Стан: %1<br/>Сервер: %2<br/>Пінг: %3 мс<br/>Втрати: вих %4%% / вх %5%%<br/>Трафік: %6 / %7 кбіт/с<br/>Говорять зараз: %8<br/>Мікрофон: %9 dB%10",

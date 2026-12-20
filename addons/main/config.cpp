@@ -23,7 +23,7 @@ class CfgMods {
         hidePicture = 1;
         actionName = "";
         action = "";
-        description = "$STR_mod_description";
+        description = "$STR_tfar_voice_mod_description";
     };
 };
 
