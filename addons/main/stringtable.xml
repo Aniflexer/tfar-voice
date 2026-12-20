@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="tfar_voice">
     <Package name="main">
-        <Key ID="STR_ModDescription">
+        <Key ID="STR_mod_description">
             <English>TODO: mod description in English.</English>
             <Ukrainian>Голос для TFAR без TeamSpeak: голосовий сервер працює всередині сервера Arma.</Ukrainian>
+        </Key>
+        <Key ID="STR_tfar_voice_initialized_fail_error">
+            <English>TODO: Error Message in English</English>
+            <Ukrainian>озширення tfar_voice_x64.dll не завантажилось. Якщо увімкнено BattlEye, сервер має працювати без нього (або dll має бути в білому списку).</Ukrainian>
         </Key>
     </Package>
 </Project>
