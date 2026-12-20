@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="tfar_voice">
+    <Package name="main">
+        <Key ID="STR_ModDescription">
+            <English>TODO: mod description in English.</English>
+            <Ukrainian>Голос для TFAR без TeamSpeak: голосовий сервер працює всередині сервера Arma.</Ukrainian>
+        </Key>
+    </Package>
+</Project>
