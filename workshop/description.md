@@ -22,7 +22,7 @@ Made for the **VTG** community: load it together with **VTG Core**, which alread
 - Load the mod on the server with -mod (clients need it too) and copy the bikey
 - Set the public server address in Addon Options, TFAR Voice (server settings)
 - Open UDP port 9987
-- **BattlEye must be disabled**: the extension isn't whitelisted by BattlEye, so it can't load on clients with BattlEye on
+- **Works with BattlEye on**: the extension is whitelisted by BattlEye
 
 The in-game settings and messages are in Ukrainian.
 

@@ -21,7 +21,8 @@ TFAR's scripts normally talk to TeamSpeak through the `task_force_radio_pipe` ex
 - [CBA A3](https://github.com/CBATeam/CBA_A3)
 - TFAR 1.0 (tested with 1.0 build `41e4192`)
 - Windows, for both clients and the server. Linux servers aren't supported yet.
-- **BattlEye disabled** on the server (see [BattlEye](#battleye)).
+
+The mod is whitelisted by BattlEye, so it works with BattlEye on (see [BattlEye](#battleye)).
 
 TeamSpeak is not needed. If TeamSpeak with the TFAR plugin is running, close it.
 
@@ -44,9 +45,9 @@ The in-game settings and messages are in Ukrainian.
 
 ### BattlEye
 
-BattlEye blocks extensions it hasn't whitelisted on clients, and `tfar_voice_x64.dll` isn't whitelisted, so the server must run with `BattlEye = 0`. When the extension doesn't load, the mod says so in chat. The server side is not affected: BattlEye doesn't block extensions on the dedicated server.
+`tfar_voice_x64.dll` from the 1.0.0 release is whitelisted by BattlEye, so the mod works on servers with BattlEye on.
 
-To use the mod with BattlEye on, the dll has to be submitted to BattlEye for whitelisting. A whitelist entry covers one exact file, so every new build needs a new submission.
+A whitelist entry covers one exact file. If you build the dll yourself, BattlEye blocks it on clients until that build is whitelisted too, so the server has to run with `BattlEye = 0`. When the extension doesn't load, the mod says so in chat. The server side is not affected: BattlEye doesn't block extensions on the dedicated server.
 
 ## Logs
 
