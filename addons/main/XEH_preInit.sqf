@@ -47,12 +47,12 @@ tfar_voice_fnc_status = {
     _stats params [["_state", "?"], ["_address", ""], ["_rtt", 0], ["_lossOut", 0], ["_lossIn", 0], ["_kin", 0], ["_kout", 0], ["_playing", 0], ["_error", ""]];
     private _level = parseNumber (["audio:level"] call tfar_voice_fnc_ext);
     private _stateText = switch (_state) do {
-        case "connected": {"<t color='#7fd67f'>підключено</t>"};
-        case "connecting": {"<t color='#e6c55a'>підключення…</t>"};
-        default {"<t color='#e06c6c'>не підключено</t>"};
+        case "connected": {"<t color='#7fd67f'>"+ ("STR_tfar_voice_connected" call BIS_fnc_localize) +"</t>"};
+        case "connecting": {"<t color='#e6c55a'>"+ ("STR_tfar_voice_connecting" call BIS_fnc_localize) +"</t>"};
+        default {"<t color='#e06c6c'>"+ ("STR_tfar_voice_state_default" call BIS_fnc_localize) +"</t>"};
     };
     hintSilent parseText format [
-        "<t size='1.2'>TFAR Voice</t><br/>Стан: %1<br/>Сервер: %2<br/>Пінг: %3 мс<br/>Втрати: вих %4%% / вх %5%%<br/>Трафік: %6 / %7 кбіт/с<br/>Говорять зараз: %8<br/>Мікрофон: %9 dB%10",
+        "<t size='1.2'>TFAR Voice</t><br/>Стан: %1<br/>Сервер: %2<br/>Пінг: %3 мс<br/>Втрати: вих %4%% / вх %5%%<br/>Трафік: %6 / %7 кбіт/с<br/>Говорять зараз: %8<br/>Мікрофон: %9 dB%10", // TODO: 
         _stateText, _address, round _rtt, _lossOut toFixed 1, _lossIn toFixed 1, round _kin, round _kout, _playing, round _level,
         ["", format ["<br/><t color='#e06c6c'>%1</t>", _error]] select (_error != "")
     ];
@@ -66,14 +66,14 @@ addMissionEventHandler ["ExtensionCallback", {
         // ---- player
         case "connected": {
             tfar_voice_reconnectDelay = 2.5;
-            ["підключено до голосового сервера"] call tfar_voice_fnc_notify;
+            ["підключено до голосового сервера"] call tfar_voice_fnc_notify; // TODO: 
         };
         case "connect_failed": {
-            [format ["не вдалося підключитися: %1", _args param [0, ""]]] call tfar_voice_fnc_notify;
+            [format ["не вдалося підключитися: %1", _args param [0, ""]]] call tfar_voice_fnc_notify; // TODO: 
             call tfar_voice_fnc_scheduleReconnect;
         };
         case "disconnected": {
-            [format ["з'єднання втрачено: %1", _args param [0, ""]]] call tfar_voice_fnc_notify;
+            [format ["з'єднання втрачено: %1", _args param [0, ""]]] call tfar_voice_fnc_notify; // TODO: 
             call tfar_voice_fnc_scheduleReconnect;
         };
         // ---- server
@@ -144,18 +144,18 @@ if (isServer) then {
 private _category = ["TFAR Voice", "Голос"];
 [
     "tfar_voice_address", "EDITBOX",
-    ["Публічна адреса сервера", "IP або домен, за яким гравці підключаються до голосового сервера (порт можна дописати через двокрапку). Обов'язково для виділеного сервера."],
-    ["TFAR Voice", "Сервер"], "", 1, {}, true
+    ["Публічна адреса сервера", "IP або домен, за яким гравці підключаються до голосового сервера (порт можна дописати через двокрапку). Обов'язково для виділеного сервера."], // TODO: 
+    ["TFAR Voice", "Сервер"], "", 1, {}, true // TODO: 
 ] call CBA_fnc_addSetting;
 [
     "tfar_voice_port", "EDITBOX",
-    ["UDP-порт", "Порт голосового сервера. Його треба відкрити на сервері (UDP)."],
-    ["TFAR Voice", "Сервер"], "9987", 1, {}, true
+    ["UDP-порт", "Порт голосового сервера. Його треба відкрити на сервері (UDP)."], // TODO: 
+    ["TFAR Voice", "Сервер"], "9987", 1, {}, true // TODO: 
 ] call CBA_fnc_addSetting;
 [
     "tfar_voice_quality", "LIST",
-    ["Якість голосу", "Бітрейт Opus для всіх гравців."],
-    ["TFAR Voice", "Сервер"], [[0, 1, 2, 3], ["Низька (24 кбіт/с)", "Стандартна (32 кбіт/с)", "Висока (40 кбіт/с)", "Найвища (56 кбіт/с)"], 2], 1,
+    ["Якість голосу", "Бітрейт Opus для всіх гравців."], // TODO: 
+    ["TFAR Voice", "Сервер"], [[0, 1, 2, 3], ["Низька (24 кбіт/с)", "Стандартна (32 кбіт/с)", "Висока (40 кбіт/с)", "Найвища (56 кбіт/с)"], 2], 1, // TODO: 
     {call tfar_voice_fnc_applySettings}
 ] call CBA_fnc_addSetting;
 
@@ -166,57 +166,57 @@ if (hasInterface) then {
     _devices params [["_inputs", []], ["_outputs", []]];
     private _list = {
         params ["_devs"];
-        [[""] + (_devs apply {_x select 0}), ["За замовчуванням (Windows)"] + (_devs apply {_x select 1}), 0]
+        [[""] + (_devs apply {_x select 0}), ["За замовчуванням (Windows)"] + (_devs apply {_x select 1}), 0] // TODO: 
     };
 
     [
-        "tfar_voice_mode", "LIST", ["Режим мікрофона", "Активація голосом або тільки за клавішею (Push-to-talk)."],
-        _category, [["vad", "ptt"], ["Активація голосом", "Push-to-talk"], 0], 0, {call tfar_voice_fnc_applySettings}
+        "tfar_voice_mode", "LIST", ["Режим мікрофона", "Активація голосом або тільки за клавішею (Push-to-talk)."], // TODO: 
+        _category, [["vad", "ptt"], ["Активація голосом", "Push-to-talk"], 0], 0, {call tfar_voice_fnc_applySettings} // TODO: 
     ] call CBA_fnc_addSetting;
     [
-        "tfar_voice_vadThreshold", "SLIDER", ["Поріг активації (dB)", "Нижче значення: чутливіший мікрофон. Звичайна мова: від -30 до -10 dB."],
+        "tfar_voice_vadThreshold", "SLIDER", ["Поріг активації (dB)", "Нижче значення: чутливіший мікрофон. Звичайна мова: від -30 до -10 dB."], // TODO: 
         _category, [-70, -10, -45, 0], 0, {call tfar_voice_fnc_applySettings}
     ] call CBA_fnc_addSetting;
     [
-        "tfar_voice_noiseSuppression", "CHECKBOX", ["Шумозаглушення", "Прибирає фоновий шум (вентилятори, клавіатуру) з того, що чують інші."],
+        "tfar_voice_noiseSuppression", "CHECKBOX", ["Шумозаглушення", "Прибирає фоновий шум (вентилятори, клавіатуру) з того, що чують інші."], // TODO: 
         _category, true, 0, {call tfar_voice_fnc_applySettings}
     ] call CBA_fnc_addSetting;
     [
-        "tfar_voice_speechDetection", "CHECKBOX", ["Розпізнавання мови", "Активація голосом спрацьовує тільки на мову, а не на будь-який гучний звук."],
+        "tfar_voice_speechDetection", "CHECKBOX", ["Розпізнавання мови", "Активація голосом спрацьовує тільки на мову, а не на будь-який гучний звук."], // TODO: 
         _category, true, 0, {call tfar_voice_fnc_applySettings}
     ] call CBA_fnc_addSetting;
     [
-        "tfar_voice_agc", "CHECKBOX", ["Автогучність мікрофона", "Вирівнює гучність вашого голосу."],
+        "tfar_voice_agc", "CHECKBOX", ["Автогучність мікрофона", "Вирівнює гучність вашого голосу."], // TODO: 
         _category, true, 0, {call tfar_voice_fnc_applySettings}
     ] call CBA_fnc_addSetting;
     [
-        "tfar_voice_input", "LIST", ["Мікрофон", "Пристрій запису."],
+        "tfar_voice_input", "LIST", ["Мікрофон", "Пристрій запису."], // TODO: 
         _category, [_inputs] call _list, 0, {call tfar_voice_fnc_applySettings}
     ] call CBA_fnc_addSetting;
     [
-        "tfar_voice_output", "LIST", ["Навушники / динаміки", "Пристрій відтворення."],
+        "tfar_voice_output", "LIST", ["Навушники / динаміки", "Пристрій відтворення."], // TODO: 
         _category, [_outputs] call _list, 0, {call tfar_voice_fnc_applySettings}
     ] call CBA_fnc_addSetting;
 
     [
-        "TFAR Voice", "tfar_voice_ptt", ["Пряма мова (Push-to-talk)", "Затисніть, щоб говорити голосом поруч (у режимі Push-to-talk або завжди)."],
+        "TFAR Voice", "tfar_voice_ptt", ["Пряма мова (Push-to-talk)", "Затисніть, щоб говорити голосом поруч (у режимі Push-to-talk або завжди)."], // TODO: 
         {["vox:ptt", [true]] call tfar_voice_fnc_ext; false},
         {["vox:ptt", [false]] call tfar_voice_fnc_ext; false},
         [0, [false, false, false]]
     ] call CBA_fnc_addKeybind;
     [
-        "TFAR Voice", "tfar_voice_mute", ["Вимкнути мікрофон", "Перемикає мікрофон."],
+        "TFAR Voice", "tfar_voice_mute", ["Вимкнути мікрофон", "Перемикає мікрофон."], // TODO: 
         {
             tfar_voice_muted = !(missionNamespace getVariable ["tfar_voice_muted", false]);
             ["vox:mute", [tfar_voice_muted]] call tfar_voice_fnc_ext;
-            [["мікрофон увімкнено", "мікрофон вимкнено"] select tfar_voice_muted] call tfar_voice_fnc_notify;
+            [["мікрофон увімкнено", "мікрофон вимкнено"] select tfar_voice_muted] call tfar_voice_fnc_notify; // TODO: 
             true
         },
         {false},
         [0, [false, false, false]]
     ] call CBA_fnc_addKeybind;
     [
-        "TFAR Voice", "tfar_voice_status", ["Стан голосового зв'язку", "Показує підключення, пінг і рівень мікрофона."],
+        "TFAR Voice", "tfar_voice_status", ["Стан голосового зв'язку", "Показує підключення, пінг і рівень мікрофона."], // TODO: 
         {call tfar_voice_fnc_status; true},
         {false},
         [0, [false, false, false]]

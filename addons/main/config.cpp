@@ -23,7 +23,7 @@ class CfgMods {
         hidePicture = 1;
         actionName = "";
         action = "";
-        description = "Голос для TFAR без TeamSpeak: голосовий сервер працює всередині сервера Arma.";
+        description = "$STR_tfar_voice_mod_description";
     };
 };
 

@@ -6,7 +6,7 @@ if (isServer) then {
 
 if (hasInterface && {isMultiplayer}) then {
     if !(missionNamespace getVariable ["tfar_voice_initialized", false]) exitWith {
-        ["розширення tfar_voice_x64.dll не завантажилось. Якщо увімкнено BattlEye, сервер має працювати без нього (або dll має бути в білому списку)."] call tfar_voice_fnc_notify;
+        ["STR_tfar_voice_initialized_fail_error" call BIS_fnc_localize] call tfar_voice_fnc_notify;
     };
     call tfar_voice_fnc_applySettings;
     // Wait for the server's settings (address, quality) and for the player object.
